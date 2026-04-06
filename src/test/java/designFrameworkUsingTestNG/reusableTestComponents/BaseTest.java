@@ -44,52 +44,32 @@ public class BaseTest {
 		FileInputStream fisObj1 = new FileInputStream(fileDir + "GlobalData.properties");
 		prop.load(fisObj1);
 
-		// Extract browser value from Maven command line e.g. mvn test -PRegression
-		// -DBrowser=firefox
-//		String browserName = System.getProperty("Browser"); // accepting Global values for system level
-//															// parameters/properties from maven command
-
-		// Check that whether browser got value from command line if not set from
-		// properties file
-//		String browser = (browserName != null) ? browserName.trim().toLowerCase() : (prop.getProperty("Browser").trim().toLowerCase());
-		String browser = System.getProperty("Browser", prop.getProperty("Browser")).trim().toLowerCase(); // search for
-																											// global
-																											// Browser
-																											// value
-																											// from
-																											// Maven CLI
-																											// else set
-																											// to value
-																											// from
-																											// .Fproperties
-																											// file
+		// Extract browser value from Maven command line e.g. mvn test -PRegression 
+		// If not present take from .properties file
+		String browser = System.getProperty("Browser", prop.getProperty("Browser")).trim().toLowerCase(); 
 
 		// Compare browser value & initialize webdriver accordingly
 		if (browser.contains("chrome")) {
-
-			if (browser.contains("headLess")) {
-				ChromeOptions options = new ChromeOptions();
+			ChromeOptions options = new ChromeOptions();
+			if (browser.contains("headLess"))
 				options.addArguments("headLess");
+			else
 				driver = new ChromeDriver(options);
-			} else
-				driver = new ChromeDriver();
 
 		} else if (browser.contains("edge")) {
-			if (browser.contains("headLess")) {
-				EdgeOptions options = new EdgeOptions();
+			EdgeOptions options = new EdgeOptions();
+			if (browser.contains("headLess"))
 				options.addArguments("headLess");
+			else
 				driver = new EdgeDriver(options);
-			} else
-				driver = new EdgeDriver();
 		} else if (browser.contains("firefox")) {
-			if (browser.contains("headLess")) {
 			FirefoxOptions options = new FirefoxOptions();
-			options.addArguments("headLess");
-			driver = new FirefoxDriver(options);
-			}else
-				driver = new FirefoxDriver();
+			if (browser.contains("headLess"))
+				options.addArguments("headLess");
+			else
+				driver = new FirefoxDriver(options);
 		}
-		driver.manage().window().setSize(new Dimension(1920, 1080));
+		driver.manage().window().setSize(new Dimension(1920, 1080)); // 1440,900 is the recommended by Tutor
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
 		return driver;
 	}
