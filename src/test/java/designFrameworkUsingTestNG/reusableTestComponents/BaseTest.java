@@ -43,13 +43,13 @@ public class BaseTest {
 
 		// Extract browser value from Maven command line e.g. mvn test -PRegression
 		// -DBrowser=firefox
-		String browserName = System.getProperty("Browser"); // accepting Global values for system level
-															// parameters/properties from maven command
+//		String browserName = System.getProperty("Browser"); // accepting Global values for system level
+//															// parameters/properties from maven command
 
 		// Check that whether browser got value from command line if not set from
 		// properties file
 //		String browser = (browserName != null) ? browserName.trim().toLowerCase() : (prop.getProperty("Browser").trim().toLowerCase());
-		String browser = System.getProperty("Browser", prop.getProperty("Browser").trim().toLowerCase()); // search for
+		String browser = System.getProperty("Browser", prop.getProperty("Browser")).trim().toLowerCase(); // search for
 																											// global
 																											// Browser
 																											// value
@@ -58,7 +58,7 @@ public class BaseTest {
 																											// else set
 																											// to value
 																											// from
-																											// .properties
+																											// .Fproperties
 																											// file
 
 		// Compare browser value & initialize webdriver accordingly
