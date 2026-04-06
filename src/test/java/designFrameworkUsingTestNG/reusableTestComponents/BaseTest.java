@@ -44,30 +44,27 @@ public class BaseTest {
 		FileInputStream fisObj1 = new FileInputStream(fileDir + "GlobalData.properties");
 		prop.load(fisObj1);
 
-		// Extract browser value from Maven command line e.g. mvn test -PRegression 
+		// Extract browser value from Maven command line e.g. mvn test -PRegression
 		// If not present take from .properties file
-		String browser = System.getProperty("Browser", prop.getProperty("Browser")).trim().toLowerCase(); 
-
+		String browser = System.getProperty("Browser", prop.getProperty("Browser")).trim().toLowerCase();
+		System.out.println("Browser value: " + browser);  // for debugging
+		System.out.println("Is headless? " + browser.contains("headless"));
 		// Compare browser value & initialize webdriver accordingly
-		if (browser.contains("chrome")) {
+		if (browser.contains("chrome")) { // not used equalIgnorecase because browser name will may contain 'headless'
 			ChromeOptions options = new ChromeOptions();
-			if (browser.contains("headLess"))
-				options.addArguments("headLess");
-			else
-				driver = new ChromeDriver(options);
-
+			if (browser.contains("headless"))
+				options.addArguments("--headless");
+			driver = new ChromeDriver(options);
 		} else if (browser.contains("edge")) {
 			EdgeOptions options = new EdgeOptions();
-			if (browser.contains("headLess"))
-				options.addArguments("headLess");
-			else
-				driver = new EdgeDriver(options);
+			if (browser.contains("headless"))
+				options.addArguments("--headless");
+			driver = new EdgeDriver(options);
 		} else if (browser.contains("firefox")) {
 			FirefoxOptions options = new FirefoxOptions();
-			if (browser.contains("headLess"))
-				options.addArguments("headLess");
-			else
-				driver = new FirefoxDriver(options);
+			if (browser.contains("headless"))
+				options.addArguments("--headless");
+			driver = new FirefoxDriver(options);
 		}
 		driver.manage().window().setSize(new Dimension(1920, 1080)); // 1440,900 is the recommended by Tutor
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
