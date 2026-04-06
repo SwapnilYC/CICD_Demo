@@ -7,7 +7,7 @@ public class RetryMechanism implements IRetryAnalyzer{
 
 	@Override
 	public boolean retry(ITestResult result) { // only executed if test Fails
-		int count = 3;
+		int count = 3;  // max retry attempt
 		if(count > 0) {
 			count--;
 			return true;   // try again

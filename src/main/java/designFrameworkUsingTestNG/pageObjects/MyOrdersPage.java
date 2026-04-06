@@ -1,6 +1,6 @@
 package designFrameworkUsingTestNG.pageObjects;
 
-// 6th page
+// 7th page
 import java.util.List;
 
 import org.openqa.selenium.By;

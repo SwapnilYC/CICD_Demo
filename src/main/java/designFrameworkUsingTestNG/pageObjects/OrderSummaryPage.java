@@ -40,5 +40,9 @@ public class OrderSummaryPage extends AbstractComponents {
 		Boolean areMessageSame = actualConfirmMessage.equalsIgnoreCase(requiredConfirmationMessage);
 		return areMessageSame;
 	}
+	
+	public void logOut() {
+		signOut();
+	}
 
 }

@@ -27,6 +27,7 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import designFrameworkUsingTestNG.pageObjects.LandingPage;
+import designFrameworkUsingTestNG.pageObjects.OrderSummaryPage;
 
 public class BaseTest {
 	public WebDriver driver;
@@ -67,6 +68,7 @@ public class BaseTest {
 
 	@AfterMethod(alwaysRun = true)
 	public void tearDown() {
+		this.driver.manage().deleteAllCookies();
 		this.driver.quit();
 	}
 

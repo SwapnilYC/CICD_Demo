@@ -46,6 +46,7 @@ public class SubmitOrderTest extends BaseTest {
 		// 5. Order summary page------------------------------------------------------------------------------------------------------------
 		OrderSummaryPage summaryPage = checkOutpage.goToOrderSummaryPage();
 		Assert.assertTrue(summaryPage.isOrderPlaced());
+		summaryPage.logOut();
 
 		// 6. Quit browser  → moved to base test
 //		System.out.println(userName1 + "\n" + password1 + "\n" + productName1 + "\n" + cvv + "\n" + targetCountryName + "\n"); // this is to check order of execution in parallel execution

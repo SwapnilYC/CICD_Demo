@@ -18,7 +18,7 @@ public class AbstractComponents {
 // Locators/Elements------------------------------------------------------------------------------------
 	// PageFactory Annotation
 	@FindBy(id = "toast-container")
-	WebElement toasterPopUp;
+	WebElement elementAdded_toasterPopUp;
 
 	@FindBy(css = ".ngx-spinner-overlay") // .ngx-spinner-overlay OR .ng-animating
 	WebElement loaderOverlay;
@@ -28,6 +28,12 @@ public class AbstractComponents {
 
 	@FindBy(xpath = "//button[contains(@routerlink,'myOrders')]")
 	WebElement ordersBtn;
+
+	@FindBy(xpath = "//i[contains(@class,'sign-out')]/parent::button")
+	WebElement signOutBtn;
+	
+	@FindBy(css = "div[class*=toast-message]")
+	WebElement logOutSuccess_toasterPopUp;
 
 	public AbstractComponents(WebDriver driver) {
 		this.driver = driver;
@@ -67,7 +73,7 @@ public class AbstractComponents {
 	// 1. Header: goToCart Btn -> common for all pages
 	public CartPage goToCartPage() throws InterruptedException {
 		// Wait to appear toaster & disappear loader then click go to cart btn
-		waitForWebElementToAppear(toasterPopUp);
+		waitForWebElementToAppear(elementAdded_toasterPopUp);
 		waitForWebElementToDisppear(loaderOverlay);
 		// Watch lecture 164
 		Thread.sleep(1000);
@@ -80,6 +86,12 @@ public class AbstractComponents {
 	public CartPage goToOrders() throws InterruptedException {
 		ordersBtn.click();
 		return new CartPage(driver);
+	}
+
+	// 3. Header: SignOut Btn -> common for all pages
+	public void signOut() {
+		signOutBtn.click();
+		waitForWebElementToAppear(logOutSuccess_toasterPopUp);
 	}
 
 }
