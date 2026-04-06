@@ -27,7 +27,6 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import designFrameworkUsingTestNG.pageObjects.LandingPage;
-import designFrameworkUsingTestNG.pageObjects.OrderSummaryPage;
 
 public class BaseTest {
 	public WebDriver driver;
@@ -44,7 +43,6 @@ public class BaseTest {
 
 		// Extract browser value
 		String browser = prop.getProperty("Browser").trim().toLowerCase();
-		;
 
 		// Compare browser value & initialize webdriver accordingly
 		if (browser.equalsIgnoreCase("chrome")) {
