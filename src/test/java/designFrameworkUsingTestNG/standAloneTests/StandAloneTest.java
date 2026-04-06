@@ -1,4 +1,4 @@
-package DesignPrinciplesOfSeleniumFrameWork.UsingTestNG_TestingFramework;
+package designFrameworkUsingTestNG.standAloneTests;
 
 import java.time.Duration;
 import java.util.List;
@@ -13,14 +13,15 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+
 public class StandAloneTest {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
 //		driver.manage().window().setSize(new Dimension(1366, 768));
 
-//		driver.manage().window().setSize(new Dimension(1920, 1080)); // for CI/CD this dimention is recommended
-		driver.manage().window().maximize();
+		driver.manage().window().setSize(new Dimension(1920, 1080)); // for CI/CD this dimension is recommended
+//		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
 		// 1. Go to landing page

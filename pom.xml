@@ -30,8 +30,107 @@
 			<groupId>org.testng</groupId>
 			<artifactId>testng</artifactId>
 			<version>7.12.0</version>
-			<scope>test</scope>
 		</dependency>
 
+		<!-- Source:
+		https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.21.2</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.15.1</version>
+		</dependency>
+		<!-- Source:
+		https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+		<dependency>
+			<groupId>com.aventstack</groupId>
+			<artifactId>extentreports</artifactId>
+			<version>5.1.2</version>
+			<scope>compile</scope>
+		</dependency>
 	</dependencies>
+	<!-- Profiles for various runs using maven commands in cmd -->
+	<profiles>
+	<!-- Regression -->
+		<profile>
+			<id>Regression</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_Regression_ParallelExecution.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- ErrorHandling: Functional Testing -->
+		<profile>
+			<id>ErrorHandling</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_FunctionalTesting_ErrorValidationTest_Groupings_ErrorHandling.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- SubmitOrderTest: Functional Testing -->
+		<profile>
+			<id>SubmitOrderTest</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_FunctionalTesting_SubmitOrderTest.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- Regression_SequentialRun -->
+		<profile>
+			<id>Regression_SequentialRun</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_Regression_Sequential.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>

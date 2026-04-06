@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite parallel="tests" thread-count="2" name="DesignFrameworkUsingTestNG">
+	<test  name="SubmitOrderTest">
+		<classes>
+			<class name="designFrameworkUsingTestNG.tests.SubmitOrderTest" />
+		</classes>
+	</test> <!-- SubmitOrderTest: Contains 2 tests(will pass) -->
+
+	<test name="ErrorValidationTest">
+		<classes>
+			<class
+				name="designFrameworkUsingTestNG.tests.ErrorValidationsTest" />
+		</classes>
+	</test> <!-- ErrorValidationTest: contains 2 test cases (Will fail both) -->
+
+</suite> <!-- DesignFrameworkUsingTestNG -->
+
+
+<!-- Parallel execution by tests -->
