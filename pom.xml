@@ -54,30 +54,13 @@
 			<scope>compile</scope>
 		</dependency>
 	</dependencies>
-	<build>
-		<plugins>
-			<!-- Source:
-		https://maven.apache.org/surefire/maven-surefire-plugin/examples/testng.html -->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.5.5</version>
-				<configuration>
-					<suiteXmlFiles>
-						<suiteXmlFile>testSuite/testNG_Regression.xml</suiteXmlFile>
-					</suiteXmlFiles>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
-
+	<!-- Profiles for various runs using maven commands in cmd -->
 	<profiles>
+	<!-- Regression -->
 		<profile>
 			<id>Regression</id>
 			<build>
 				<plugins>
-					<!-- Source:
-		https://maven.apache.org/surefire/maven-surefire-plugin/examples/testng.html -->
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-surefire-plugin</artifactId>
@@ -85,7 +68,64 @@
 						<configuration>
 							<suiteXmlFiles>
 								<suiteXmlFile>
-									testSuite/testNG_Regression.xml</suiteXmlFile>
+									testSuite/testNG_Regression_ParallelExecution.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- ErrorHandling: Functional Testing -->
+		<profile>
+			<id>ErrorHandling</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_FunctionalTesting_ErrorValidationTest_Groupings_ErrorHandling.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- SubmitOrderTest: Functional Testing -->
+		<profile>
+			<id>SubmitOrderTest</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_FunctionalTesting_SubmitOrderTest.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- Regression_SequentialRun -->
+		<profile>
+			<id>Regression_SequentialRun</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>3.5.5</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>
+									testSuite/testNG_Regression_Sequential.xml</suiteXmlFile>
 							</suiteXmlFiles>
 						</configuration>
 					</plugin>
