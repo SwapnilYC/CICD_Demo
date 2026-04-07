@@ -1,5 +1,5 @@
 # Maven
-target/
+
 
 # Logs
 *.log
@@ -15,12 +15,12 @@ test-output/
 # Reports
 allure-results/
 allure-report/
-surefire-reports/
+
 failsafe-reports/
 
 # Screenshots
 screenshots/
-Reports/
+
 
 # IDE
 .idea/
